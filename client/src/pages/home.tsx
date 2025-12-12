@@ -1,33 +1,9 @@
-import { motion } from "framer-motion";
 import { Mic, Library, Wand2, Mail, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import heroImage from "@assets/generated_images/abstract_sound_waves_flowing_into_an_open_book_shape,_glowing_blue_and_purple_neon_lights,_dark_background,_3d_render..png";
 
 export default function Home() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 10,
-      },
-    },
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/30">
       {/* Navbar */}
@@ -53,39 +29,34 @@ export default function Home() {
       <main className="pt-24 pb-16">
         {/* Hero Section */}
         <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100vh-100px)]">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="space-y-8 relative z-10"
-          >
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
+          <div className="space-y-8 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
               Now in Beta
-            </motion.div>
+            </div>
             
-            <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-bold leading-[1.1]">
+            <h1 className="text-5xl md:text-7xl font-bold leading-[1.1]">
               Your Audiobooks,<br />
               <span className="text-gradient">Your Voices</span>
-            </motion.h1>
+            </h1>
             
-            <motion.p variants={itemVariants} className="text-xl text-muted-foreground max-w-lg leading-relaxed">
+            <p className="text-xl text-muted-foreground max-w-lg leading-relaxed">
               Transform your audiobook experience. Choose from celebrity voices, train custom voices, and listen to your favorite books in the voice you love.
-            </motion.p>
+            </p>
             
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 text-base shadow-[0_0_30px_-5px_hsl(217,91%,60%,0.5)]">
                 Get Started
               </Button>
               <Button size="lg" variant="outline" className="border-white/10 hover:bg-white/5 h-12 px-8 text-base">
                 View Library
               </Button>
-            </motion.div>
+            </div>
 
-            <motion.div variants={itemVariants} className="pt-8 border-t border-white/5 space-y-4">
+            <div className="pt-8 border-t border-white/5 space-y-4">
               <p className="text-sm text-muted-foreground font-medium">Or continue with</p>
               <div className="flex flex-wrap gap-3">
                 <Button variant="secondary" className="gap-2 bg-[#4285F4]/10 text-[#4285F4] hover:bg-[#4285F4]/20 border border-[#4285F4]/20">
@@ -101,15 +72,10 @@ export default function Home() {
                   Email
                 </Button>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative hidden lg:block"
-          >
+          <div className="relative hidden lg:block animate-in fade-in zoom-in duration-1000 delay-200">
             <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full mix-blend-screen animate-pulse" />
             <div className="relative z-10 animate-float">
                <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl glass-panel">
@@ -132,11 +98,10 @@ export default function Home() {
                       </div>
                       <div className="flex gap-0.5 items-end h-6">
                         {[1, 3, 2, 5, 3, 4, 2, 1].map((h, i) => (
-                           <motion.div 
+                           <div 
                              key={i}
-                             animate={{ height: [h*2, h*4, h*2] }}
-                             transition={{ duration: 1, repeat: Infinity, delay: i * 0.1 }}
-                             className="w-1 bg-primary rounded-full"
+                             className="w-1 bg-primary rounded-full animate-pulse"
+                             style={{ height: `${h * 4}px`, animationDelay: `${i * 0.1}s` }}
                            />
                         ))}
                       </div>
@@ -144,7 +109,7 @@ export default function Home() {
                  </div>
                </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Feature Grid */}
@@ -167,12 +132,10 @@ export default function Home() {
                 desc: "Connect your Audible account and transform your entire collection."
               }
             ].map((feature, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                className="animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-forwards opacity-0"
+                style={{ animationDelay: `${i * 100}ms`, animationFillMode: 'forwards' }}
               >
                 <Card className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors duration-300 h-full">
                   <CardContent className="p-8 space-y-4">
@@ -185,7 +148,7 @@ export default function Home() {
                     </p>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
